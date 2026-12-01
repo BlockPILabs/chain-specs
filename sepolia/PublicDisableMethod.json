@@ -17,6 +17,5 @@
   "eth_newPendingTransactionFilter",
   "eth_getFilterChanges",
   "eth_uninstallFilter",
-  "eth_getFilterLogs",
-  "eth_getStorageAt"
+  "eth_getFilterLogs"
 ]
