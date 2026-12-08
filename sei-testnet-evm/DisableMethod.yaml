@@ -50,3 +50,9 @@ default: # 等级(所有等级,其它等级没有配置方法时取这里方法�
   "debug_writeMutexProfile":
   "trace_callMany":
 
+# GW v2.0.1 stage 回归夹具（2026-12-08）：通配符与等级段，测后移除。
+L4:
+  "debug*":
+  "*BlockByNumber":
+  "*trace*":
+

@@ -1,0 +1,5 @@
+# GW v2.0.1 stage 回归夹具（2026-12-08）：方法级限速，测后移除。
+methods:
+  - name: "eth_getLogs"
+    q: "60-M"
+    ru: "600-S"
