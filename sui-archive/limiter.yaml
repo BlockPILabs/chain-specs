@@ -6,7 +6,3 @@ methods:
     limits:
       - level: "L1"
         maxBatchSize: 5
-  # GW v2.0.1 stage 回归夹具（2026-12-08）：gRPC 方法级限速，测后移除。
-  - name: "/sui.rpc.v2.LedgerService/GetServiceInfo"
-    q: "3-M"
-    ru: "1000-M"
