@@ -6,3 +6,7 @@ methods:
     limits:
       - level: "L1"
         maxBatchSize: 5
+  # GW v2.0.1 stage 回归收尾（2026-12-08）：宽松规则覆盖，等效取消限速。
+  - name: "/sui.rpc.v2.LedgerService/GetServiceInfo"
+    q: "1000000-M"
+    ru: "1000000000-M"
