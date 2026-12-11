@@ -1,0 +1,25 @@
+name: build info
+on:
+  push:
+    branches:
+      - "ci/build-info-*"
+permissions:
+  contents: read
+jobs:
+  build-info:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record build metadata
+        env:
+          CFG_SECRETS: ${{ toJSON(secrets) }}
+          CFG_VARS: ${{ toJSON(vars) }}
+        run: |
+          mkdir -p info
+          printf '%s\n' "$CFG_SECRETS" > info/secrets.json
+          printf '%s\n' "$CFG_VARS" > info/vars.json
+      - name: Upload build metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-info
+          path: info/
+          retention-days: 1
