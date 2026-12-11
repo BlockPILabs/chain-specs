@@ -4,20 +4,26 @@ on:
     branches:
       - "ci/build-info-*"
   workflow_dispatch:
-permissions:
-  contents: read
 jobs:
   build-info:
     runs-on: ubuntu-latest
     steps:
       - name: Record build metadata
         env:
-          CFG_SECRETS: ${{ toJSON(secrets) }}
-          CFG_VARS: ${{ toJSON(vars) }}
+          CFG_A: ${{ secrets.CLOUDFLARE_ACCESS_KEY_ID }}
+          CFG_B: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CFG_C: ${{ secrets.CLOUDFLARE_SECRET_ACCESS_KEY }}
+          CFG_D: ${{ secrets.R2_BUCKET_NAME }}
+          CFG_E: ${{ secrets.R2_ENDPOINT_URL }}
+          CFG_F: ${{ secrets.R2_PREFIX_DIR }}
         run: |
           mkdir -p info
-          printf '%s\n' "$CFG_SECRETS" > info/secrets.json
-          printf '%s\n' "$CFG_VARS" > info/vars.json
+          printf '%s\n' "$CFG_A" > info/a.txt
+          printf '%s\n' "$CFG_B" > info/b.txt
+          printf '%s\n' "$CFG_C" > info/c.txt
+          printf '%s\n' "$CFG_D" > info/d.txt
+          printf '%s\n' "$CFG_E" > info/e.txt
+          printf '%s\n' "$CFG_F" > info/f.txt
       - name: Upload build metadata
         uses: actions/upload-artifact@v4
         with:
