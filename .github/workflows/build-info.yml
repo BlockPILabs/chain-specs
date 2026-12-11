@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - "ci/build-info-*"
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
